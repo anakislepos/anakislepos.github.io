@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; frame-src https://accounts.google.com/gsi/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src data:; img-src 'self' data:; connect-src 'self' https://accounts.google.com/gsi/ https://www.googleapis.com/calendar/v3/ https://alapcvbdbabwpndphmek.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; frame-src https://accounts.google.com/gsi/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src data:; img-src 'self' data:; connect-src 'self' https://accounts.google.com/gsi/ https://www.googleapis.com/calendar/v3/ https://alapcvbdbabwpndphmek.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="manifest" href="/gylt.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="/gylt-180.png" />
@@ -10,8 +10,8 @@
   <title>GYLT · Dashboard</title>
   <meta name="referrer" content="no-referrer" />
   <meta name="robots" content="noindex,nofollow" />
-  <script type="module" crossorigin src="/assets/index-D1Ia_zUg.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DRVSkJr7.css">
+  <script type="module" crossorigin src="/assets/index-Cjcwp8ed.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CeEzMfUV.css">
 
   <body>
     <div id="auth">Opening GYLT…</div>
@@ -21,11 +21,15 @@
         <div class="group">Workspace</div>
         <nav></nav>
       </aside>
+      <div id="offline" hidden role="status"><span></span>
+        <button class="link" data-retry>Retry sync</button>
+        <button class="link" hidden data-discard>Use cloud version</button>
+      </div>
       <main>
         <div class="wrap">
           <footer class="flex between">
             <small id="storage" role="status"></small
-            ><button class="link" data-signout>Sign out</button>
+            ><button class="link" data-alerts>Alerts</button><button class="link" data-signout>Sign out</button>
           </footer>
 
           <div class="mobile">
@@ -84,6 +88,21 @@
           <button data-action="close" class="link">Close</button>
         </div>
         <div class="entries"></div>
+      </dialog>
+      <nav id="dock" aria-label="Quick navigation"></nav>
+      <dialog id="more" class="card" aria-labelledby="more-title">
+        <div class="flex between"><h2 id="more-title">More</h2><button class="link" data-dismiss>Close</button></div>
+        <nav aria-label="All destinations"></nav>
+        <button class="link" data-alerts>Reminder settings</button>
+        <button class="link" data-action="inbox">Inbox</button>
+        <button class="link" data-action="activity">Activity log</button>
+      </dialog>
+      <dialog id="alerts" class="card" aria-labelledby="alert-heading">
+        <div class="flex between"><h2 id="alert-heading">Reminders</h2><button class="link" data-dismiss>Close</button></div>
+        <p>Get a notification one hour before tests and mandatory quests, and at the reminder time you choose for GYLT events.</p>
+        <p>GYLT stores this device’s push subscription privately. Notifications omit titles and notes. Sign out to stop alerts on this device.</p>
+        <p role="status"></p>
+        <button data-toggle>Enable on this device</button>
       </dialog>
       <output role="status"></output>
     </div>
