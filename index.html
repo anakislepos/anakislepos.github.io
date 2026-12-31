@@ -6,8 +6,8 @@
   <title>GYLT · Dashboard</title>
   <meta name="referrer" content="no-referrer" />
   <meta name="robots" content="noindex,nofollow" />
-  <script type="module" crossorigin src="/assets/index-Bw7rvoPd.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CkLI68Le.css">
+  <script type="module" crossorigin src="/assets/index-BpRjNrqs.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-B8i8PcBh.css">
 
   <body>
     <div id="auth">Opening GYLT…</div>
@@ -20,7 +20,8 @@
       <main>
         <div class="wrap">
           <footer class="flex between">
-            <small id="storage" role="status"></small><button class="link" data-signout>Sign out</button>
+            <small id="storage" role="status"></small
+            ><button class="link" data-signout>Sign out</button>
           </footer>
 
           <div class="mobile">
@@ -35,20 +36,37 @@
             <button class="new" data-action="create">＋ New Quest</button>
           </header>
           <section aria-label="Character progress"></section>
+          <div id="stale" role="alert" hidden>Progress changed on another device. Copy your unsaved changes before refreshing. <button data-action="refresh-view">Refresh view</button></div>
           <div id="view"></div>
         </div>
       </main>
       <dialog class="card">
         <form method="dialog">
           <h2></h2>
+          <small hidden id="linked-note">Manage this deadline in Dungeons or Bosses.</small>
           <p id="editor-error" role="alert"></p>
           <div id="review"></div>
           <label>Quest title<input name="title" required maxlength="120" autofocus /></label>
+          <label
+            >Description (optional)<textarea
+              rows="2"
+              name="description"
+              maxlength="1000"
+            ></textarea>
+          </label>
           <div class="flex">
             <label>XP<input name="xp" type="number" required min="0" max="9999" /></label>
             <label>Coins<input name="coins" type="number" required min="0" max="9999" /></label>
           </div>
-          <label>Deadline (local time)<input type="datetime-local" name="due" /></label>
+          <label>Deadline (Toronto time)<input type="datetime-local" name="due" /></label>
+          <label hidden id="occurrence"
+            >Repeated Toronto hour
+            <select name="occurrence">
+              <option value="">Choose a time</option>
+              <option value="0">First (daylight time)</option>
+              <option value="1">Second (standard time)</option>
+            </select>
+          </label>
           <label class="flex"><input type="checkbox" name="mandatory" />Mandatory</label>
           <label class="flex"><input type="checkbox" name="test" />Test · show in Inbox</label>
           <div class="flex between">
