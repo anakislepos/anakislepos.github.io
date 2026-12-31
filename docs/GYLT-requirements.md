@@ -4,7 +4,7 @@ Working requirements for the website. Update this file as we agree on mechanics.
 
 ## Confirmed visual direction
 
-Use a modern RPG dashboard with the clean typography, restrained colors and simple lists of a Notion workspace. Prioritize daily tasks and weekly progress. Keep this first design free of illustrations, generated artwork and decorative emoji.
+Open on a dark Dashboard with a prominent New Quest action. Use purple for XP, red for health and gold for coins. Use plain GYLT text without a logo. Keep clean typography and simple lists. Omit the Today section and keep weekly comparisons off the main page. Keep this first design free of illustrations, generated artwork and decorative emoji.
 
 **Proposed layout** — [Password-protected responsive mockup](https://anakislepos.github.io/). This static preview uses fictional data. Controls, navigation and totals are illustrative.
 
@@ -23,6 +23,10 @@ The dashboard prioritizes three indicators.
 **Confirmed goal.** Review progress week by week. Make shopping decisions that improve future leveling speed and coin earnings. Preserve room for ongoing upgrades while controlling compounding effects.
 
 **Deferred.** Character attributes and health balancing can wait. Health remains visible.
+
+## Dashboard reminders and history
+
+Keep the Activity Log available on the Dashboard. Include an Inbox for outstanding and upcoming tests. The preview uses sample test dates and a proposed seven-day window. Actual reminders require saved test dates and completion status.
 
 ## Confirmed game rules
 
@@ -48,5 +52,5 @@ The skill tree must support adding branches without resetting existing progress.
 - Spend skill points to unlock branches and coins to improve learned skills.
 - Keep a reward history and show how much progress came from completed activities, streaks and shop purchases.
 - Use weekly results to evaluate the leveling curve and upgrade choices.
-- Organize the app around Today, Quests, Training, Character and Market. Share activity records across views so a completion earns rewards only once.
+- Organize the app around Dashboard, Training, Dungeons, Character and Market. Share activity records across views so a completion earns rewards only once.
 - A future skill could assign quest rewards automatically. Manual assignment remains the starting workflow.
