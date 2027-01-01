@@ -11,8 +11,8 @@
   <title>GYLT · Dashboard</title>
   <meta name="referrer" content="no-referrer" />
   <meta name="robots" content="noindex,nofollow" />
-  <script type="module" crossorigin src="/assets/index-1YPvt0WP.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-ByqGApgs.css">
+  <script type="module" crossorigin src="/assets/index-DqYVzXLI.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BYwqYlH6.css">
 
   <body>
     <div id="auth">Opening GYLT…</div>
@@ -41,14 +41,17 @@
               <h1></h1>
               <p id="date"></p>
             </div>
-            <button class="new" data-action="create">＋ New Quest</button>
+            <div class="quick-tools">
+              <button type="button" class="link" data-action="find" aria-label="Quick Find" aria-keyshortcuts="Control+k Meta+k">Find</button>
+              <button class="new" data-action="create">＋ New Quest</button>
+            </div>
           </header>
           <section class="gate progress" aria-label="Character progress"></section>
           <div id="stale" role="alert" hidden>Progress changed on another device. Copy your unsaved changes before refreshing. <button data-action="refresh-view">Refresh view</button></div>
           <div id="view"></div>
         </div>
       </main>
-      <dialog class="card">
+      <dialog class="card" id="quest-editor">
         <form method="dialog">
           <h2></h2>
           <small hidden id="linked-note">Manage this deadline in Dungeons or Bosses.</small>
@@ -94,6 +97,12 @@
       <dialog id="more" class="card" aria-labelledby="more-title">
         <div class="flex between"><h2 id="more-title">More</h2><button class="link" data-dismiss>Close</button></div>
         <nav aria-label="All destinations"></nav>
+        <div class="quick-tools">
+          <button class="link" data-action="find">Quick Find</button>
+          <button class="new" data-action="create">＋ New Quest</button>
+        </div>
+        <button class="link" data-action="edit-dock">Customize tabs</button>
+        <button class="link" data-action="refresh">Refresh</button>
         <button class="link" data-alerts>Reminder settings</button>
         <button class="link" data-action="inbox">Inbox</button>
         <button class="link" data-action="activity">Activity log</button>
